@@ -1,0 +1,31 @@
+﻿<Window x:Class="CourseProject.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:CourseProject.ViewModels"
+        mc:Ignorable="d"
+        Title="Авторизация" Height="250" Width="300" WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:LoginViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" Margin="30">
+            <TextBlock Text="ВХОД В СИСТЕМУ" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логин:"/>
+            <TextBox Text="{Binding Login}" Margin="0,0,0,10" Padding="3"/>
+
+            <TextBlock Text="Пароль:"/>
+            <!-- Используем TextBox для простоты, чтобы избежать сложностей с PasswordBox в MVVM -->
+            <TextBox Text="{Binding Password}" Margin="0,0,0,20" Padding="3"/>
+
+            <Button Content="Войти" 
+                    Command="{Binding LoginCommand}" 
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Height="30"/>
+        </StackPanel>
+    </Grid>
+</Window>
