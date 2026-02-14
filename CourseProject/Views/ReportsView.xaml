@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="CourseProject.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Отчет по отгруженным товарам" Style="{StaticResource MaterialDesignHeadline5TextBlock}" VerticalAlignment="Center"/>
+            <Button Command="{Binding RefreshCommand}" Style="{StaticResource MaterialDesignIconButton}" ToolTip="Обновить данные">
+                <materialDesign:PackIcon Kind="Refresh"/>
+            </Button>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Отчет по отгруженным товарам" Style="{StaticResource MaterialDesignHeadline5TextBlock}" VerticalAlignment="Center"/>
+
+                <Button Command="{Binding RefreshCommand}" Style="{StaticResource MaterialDesignIconButton}" ToolTip="Обновить данные" Margin="10,0">
+                    <materialDesign:PackIcon Kind="Refresh"/>
+                </Button>
+
+                <!-- Новая кнопка экспорта -->
+                <Button Command="{Binding ExportExcelCommand}" Style="{StaticResource MaterialDesignRaisedButton}" Background="#1D6F42" BorderBrush="#1D6F42" ToolTip="Скачать в Excel">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="FileExcel" Margin="0,0,5,0"/>
+                        <TextBlock Text="Экспорт в Excel"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Таблица отчета -->
+        <DataGrid Grid.Row="1" ItemsSource="{Binding ShipmentReport}" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="80"/>
+                <DataGridTextColumn Header="Сумма (BYN)" Binding="{Binding TotalPrice, StringFormat=C2}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2" Text="Критические остатки на складе" Style="{StaticResource MaterialDesignHeadline6TextBlock}" Margin="0,20,0,5" Foreground="#D32F2F"/>
+
+        <!-- Список предупреждений -->
+        <ListBox Grid.Row="3" ItemsSource="{Binding LowStockWarnings}" BorderThickness="1" BorderBrush="#FFCDD2" Background="#FFEBEE">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Alert" Foreground="#D32F2F" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding}" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>

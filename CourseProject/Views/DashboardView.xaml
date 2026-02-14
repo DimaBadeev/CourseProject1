@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="CourseProject.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <UniformGrid Columns="3" Margin="0,0,0,20">
+            <materialDesign:Card Margin="10" Padding="20" Background="#4CAF50" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="Всего заказов" Opacity="0.8"/>
+                    <TextBlock Text="{Binding TotalOrders}" FontSize="36" FontWeight="Bold"/>
+                    <materialDesign:PackIcon Kind="Shopping" Width="30" Height="30" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </materialDesign:Card>
+            <materialDesign:Card Margin="10" Padding="20" Background="#FF9800" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="В ожидании" Opacity="0.8"/>
+                    <TextBlock Text="{Binding PendingOrders}" FontSize="36" FontWeight="Bold"/>
+                    <materialDesign:PackIcon Kind="Clock" Width="30" Height="30" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </materialDesign:Card>
+            <materialDesign:Card Margin="10" Padding="20" Background="#F44336" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="Мало товара" Opacity="0.8"/>
+                    <TextBlock Text="{Binding LowStockCount}" FontSize="36" FontWeight="Bold"/>
+                    <materialDesign:PackIcon Kind="AlertCircle" Width="30" Height="30" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </UniformGrid>
+
+        <materialDesign:Card Grid.Row="1" Margin="10" Padding="20">
+            <DockPanel>
+                <TextBlock Text="Статистика заказов по месяцам" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <lvc:CartesianChart Series="{Binding ChartSeries}">
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Labels="{Binding ChartLabels}"/>
+                    </lvc:CartesianChart.AxisX>
+                </lvc:CartesianChart>
+            </DockPanel>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

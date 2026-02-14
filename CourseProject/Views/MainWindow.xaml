@@ -1,87 +1,184 @@
 ﻿<Window x:Class="CourseProject.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:vm="clr-namespace:CourseProject.ViewModels"
-        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
-        Title="Учет товаров (Вариант 1)" Height="600" Width="900">
+        xmlns:views="clr-namespace:CourseProject.Views"
+        Title="Store Manager 2026" Height="768" Width="1280"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
 
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>
 
-    <TabControl>
-        <!-- Вкладка 1: Товары и Заказ -->
-        <TabItem Header="Склад и Продажа">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="1*"/>
-                </Grid.ColumnDefinitions>
+    <Window.Resources>
+        <!-- Шаблоны страниц -->
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProductsViewModel}">
+            <views:ProductsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OrdersViewModel}">
+            <views:OrdersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UsersViewModel}">
+            <views:UsersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ClientsViewModel}">
+            <views:ClientsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <views:ReportsView/>
+        </DataTemplate>
 
-                <!-- Список товаров -->
-                <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" AutoGenerateColumns="False" Margin="5">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
-                        <DataGridTextColumn Header="Остаток" Binding="{Binding CurrentStock}"/>
-                        <DataGridTextColumn Header="Мин. норма" Binding="{Binding MinRecommendedStock}"/>
-                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+        <!-- ИСПРАВЛЕННЫЙ СТИЛЬ ДЛЯ КНОПОК МЕНЮ -->
+        <Style x:Key="MenuRadioButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="Foreground" Value="#CCFFFFFF"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="20 0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="MenuBorder" 
+                                Background="Transparent" 
+                                BorderThickness="4 0 0 0" 
+                                BorderBrush="Transparent"
+                                Opacity="0.85">
+                            <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="MenuBorder" Property="Background" Value="#22FFFFFF"/>
+                                <Setter TargetName="MenuBorder" Property="BorderBrush" Value="{DynamicResource SecondaryHueMidBrush}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="MenuBorder" Property="Background" Value="#11FFFFFF"/>
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 
-                <!-- Панель оформления заказа -->
-                <StackPanel Grid.Column="1" Margin="10">
-                    <TextBlock Text="Оформление заказа" FontWeight="Bold" FontSize="14"/>
-                    <TextBlock Text="Количество:"/>
-                    <TextBox Text="{Binding OrderQuantity}" Margin="0,5"/>
-                    <Button Content="Оформить заказ" Command="{Binding CreateOrderCommand}" Height="30" Margin="0,10"/>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-                    <Separator/>
-                    <TextBlock Text="Управление поставками" FontWeight="Bold" Margin="0,10"/>
-                    <Button Content="Принять поставки (Закупить дефицит)" Command="{Binding ProcessSupplyCommand}" Background="LightGreen"/>
+        <!-- ЛЕВОЕ МЕНЮ -->
+        <Border Grid.Column="0" Background="{DynamicResource PrimaryHueMidBrush}">
+            <DockPanel>
+                <!-- Логотип -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,30,0,30">
+                    <materialDesign:PackIcon Kind="StorefrontOutline" Width="50" Height="50" HorizontalAlignment="Center" Foreground="White"/>
+                    <TextBlock Text="STORE MANAGER" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+                    <TextBlock Text="v.2026.1" Foreground="#AAFFFFFF" FontSize="11" HorizontalAlignment="Center"/>
                 </StackPanel>
-            </Grid>
-        </TabItem>
 
-        <!-- Вкладка 2: Отчеты и Заявки -->
-        <TabItem Header="Заявки и Отчеты">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+                <!-- Кнопка Выход (внизу) -->
+                <Button DockPanel.Dock="Bottom" Command="{Binding LogoutCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                        Style="{StaticResource MaterialDesignFlatButton}" Foreground="#FF8A80" HorizontalContentAlignment="Left" Height="60" Margin="10,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Logout" Margin="10,0,20,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Выйти из системы" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
 
-                <!-- Список заявок клиентов -->
-                <GroupBox Header="Заявки клиентов">
-                    <DataGrid ItemsSource="{Binding Orders}" AutoGenerateColumns="False">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
-                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}"/>
-                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}"/>
-                            <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </GroupBox>
+                <!-- Пункты меню -->
+                <StackPanel>
+                    <RadioButton Command="{Binding ShowDashboardCommand}" Style="{StaticResource MenuRadioButtonStyle}" IsChecked="True" GroupName="Menu">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ViewDashboard" Margin="0,0,15,0"/>
+                            <TextBlock Text="Главная панель"/>
+                        </StackPanel>
+                    </RadioButton>
 
-                <!-- Список заявок на закупку (Backlog) -->
-                <GroupBox Header="Заявки на закупку (нехватка)" Grid.Row="1">
-                    <DataGrid ItemsSource="{Binding SupplyRequests}" AutoGenerateColumns="False">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}"/>
-                            <DataGridTextColumn Header="Нужно закупить" Binding="{Binding QuantityNeeded}"/>
-                            <DataGridCheckBoxColumn Header="Выполнено" Binding="{Binding IsFulfilled}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </GroupBox>
-            </Grid>
-        </TabItem>
+                    <RadioButton Command="{Binding ShowOrdersCommand}" Style="{StaticResource MenuRadioButtonStyle}" GroupName="Menu">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Cart" Margin="0,0,15,0"/>
+                            <TextBlock Text="Заказы и Поставки"/>
+                        </StackPanel>
+                    </RadioButton>
 
-        <!-- Вкладка 3: Диаграмма -->
-        <TabItem Header="Статистика">
-            <lvc:CartesianChart Series="{Binding ChartSeries}" LegendLocation="Bottom">
-                <lvc:CartesianChart.AxisX>
-                    <lvc:Axis Title="Месяц" Labels="{Binding ChartLabels}"/>
-                </lvc:CartesianChart.AxisX>
-            </lvc:CartesianChart>
-        </TabItem>
-    </TabControl>
+                    <RadioButton Command="{Binding ShowProductsCommand}" Style="{StaticResource MenuRadioButtonStyle}" GroupName="Menu">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="BoxVariant" Margin="0,0,15,0"/>
+                            <TextBlock Text="Каталог товаров"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Command="{Binding ShowClientsCommand}" Style="{StaticResource MenuRadioButtonStyle}" GroupName="Menu">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="AccountTie" Margin="0,0,15,0"/>
+                            <TextBlock Text="Клиенты"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Command="{Binding ShowReportsCommand}" Style="{StaticResource MenuRadioButtonStyle}" GroupName="Menu">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ChartBox" Margin="0,0,15,0"/>
+                            <TextBlock Text="Аналитика"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Command="{Binding ShowUsersCommand}" Style="{StaticResource MenuRadioButtonStyle}" GroupName="Menu">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ShieldAccount" Margin="0,0,15,0"/>
+                            <TextBlock Text="Администрирование"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ПРАВАЯ ЧАСТЬ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="65"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель (Header) -->
+            <materialDesign:ColorZone Mode="Standard" Padding="20 0" materialDesign:ShadowAssist.ShadowDepth="Depth2" Background="{DynamicResource MaterialDesignPaper}">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <materialDesign:PackIcon Kind="CircleSmall" Foreground="{DynamicResource PrimaryHueMidBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="Store Management System 2026" VerticalAlignment="Center" FontSize="14" Opacity="0.5" Margin="5,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Переключатель Темы -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <materialDesign:PackIcon Kind="WeatherSunny" VerticalAlignment="Center" Margin="5" Opacity="0.6"/>
+                        <ToggleButton Command="{Binding ToggleThemeCommand}" CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}"
+                                      Style="{StaticResource MaterialDesignSwitchToggleButton}" ToolTip="Сменить тему" Margin="5"/>
+                        <materialDesign:PackIcon Kind="WeatherNight" VerticalAlignment="Center" Margin="5" Opacity="0.6"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:ColorZone>
+
+            <!-- Контент с анимацией -->
+            <materialDesign:Transitioner Grid.Row="1" SelectedIndex="0" AutoApplyTransitionOrigins="True">
+                <materialDesign:TransitionerSlide OpeningEffect="{materialDesign:TransitionEffect Kind=FadeIn, Duration=0:0:0.4}">
+                    <ContentControl Content="{Binding CurrentView}" Margin="20"/>
+                </materialDesign:TransitionerSlide>
+            </materialDesign:Transitioner>
+
+            <!-- Snackbar для уведомлений -->
+            <materialDesign:Snackbar MessageQueue="{materialDesign:MessageQueue}" x:Name="MainSnackbar" Grid.Row="1" VerticalAlignment="Bottom" Margin="0,0,0,20"/>
+        </Grid>
+    </Grid>
 </Window>

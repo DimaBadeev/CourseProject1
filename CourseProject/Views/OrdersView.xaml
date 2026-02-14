@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="CourseProject.Views.OrdersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="1.2*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <materialDesign:Card Margin="0,0,10,10" Padding="10">
+                <DockPanel>
+                    <TextBlock Text="История заказов клиентов" DockPanel.Dock="Top" FontWeight="Bold" Margin="5"/>
+                    <DataGrid ItemsSource="{Binding Orders}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat=d}" Width="100"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Grid.Row="1" Margin="0,0,10,0" Padding="10">
+                <DockPanel>
+                    <TextBlock Text="Заявки на закупку (Дефицит)" DockPanel.Dock="Top" FontWeight="Bold" Margin="5"/>
+                    <DataGrid ItemsSource="{Binding SupplyRequests}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Нужно" Binding="{Binding QuantityNeeded}" Width="80"/>
+                            <DataGridCheckBoxColumn Header="Выполнено" Binding="{Binding IsFulfilled}" Width="80"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CreatedDate, StringFormat=d}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </materialDesign:Card>
+        </Grid>
+
+        <StackPanel Grid.Column="1">
+            <materialDesign:Card Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Новый заказ" Style="{StaticResource MaterialDesignHeadline6TextBlock}"/>
+                    <ComboBox ItemsSource="{Binding Clients}" SelectedItem="{Binding SelectedClientForOrder}" DisplayMemberPath="FullName" materialDesign:HintAssist.Hint="Клиент" Margin="0,15"/>
+                    <ComboBox ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProductForOrder}" DisplayMemberPath="Name" materialDesign:HintAssist.Hint="Товар" Margin="0,10"/>
+                    <TextBox Text="{Binding OrderQuantity}" materialDesign:HintAssist.Hint="Количество" Margin="0,10"/>
+                    <Button Command="{Binding CreateOrderCommand}" Content="ОФОРМИТЬ ЗАКАЗ" Margin="0,10"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Padding="20" Background="#E8F5E9">
+                <StackPanel>
+                    <TextBlock Text="Управление поставками" Style="{StaticResource MaterialDesignHeadline6TextBlock}"/>
+                    <TextBlock Text="Если товар закончился, здесь можно принять поставку по сформированным заявкам." TextWrapping="Wrap" Margin="0,10" Opacity="0.7"/>
+                    <Button Command="{Binding ProcessSupplyCommand}" Content="ПРИНЯТЬ ПОСТАВКИ" Background="#4CAF50" BorderBrush="#4CAF50"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </StackPanel>
+    </Grid>
+</UserControl>

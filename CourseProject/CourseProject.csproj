@@ -9,16 +9,19 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="ClosedXML" Version="0.105.0" />
 		<PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+		<PackageReference Include="MaterialDesignThemes" Version="4.9.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="QRCoder" Version="1.7.0" />
 	</ItemGroup>
 
-	<!-- Подавление предупреждений о совместимости старой библиотеки LiveCharts -->
 	<PropertyGroup>
+		<!-- Подавление предупреждений для старой библиотеки LiveCharts -->
 		<NoWarn>NU1701;NU1702</NoWarn>
 	</PropertyGroup>
 

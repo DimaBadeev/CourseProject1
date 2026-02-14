@@ -1,8 +1,33 @@
 ﻿<Application x:Class="CourseProject.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              StartupUri="Views/LoginWindow.xaml">
     <Application.Resources>
+        <ResourceDictionary>
+            <!-- 1. Сначала подключаем внешние словари (Material Design) -->
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Indigo" SecondaryColor="Pink" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
 
+            <!-- 2. ЗДЕСЬ (после MergedDictionaries) пишем свои стили -->
+
+            <Style x:Key="ActionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Width" Value="130"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <Style x:Key="DeleteButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                <Setter Property="Width" Value="130"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="Foreground" Value="#D32F2F"/>
+                <Setter Property="BorderBrush" Value="#D32F2F"/>
+            </Style>
+
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
